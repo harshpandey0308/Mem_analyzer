@@ -48,6 +48,8 @@ int extract_info(){
             size_t len = info_line.length();
             string word;
             size_t i = 0;
+            size_t pos = info.find(':')
+            
             while(info_line.at(i) != ':'){
                 word.push_back(info_line.at(i));
                 i++;
@@ -69,10 +71,27 @@ int extract_info(){
                 process_log[nproc].proc_name = value;    
             }
             else if(word == "Pid"){
-                process_log[nproc].pid = static_cast<pid_t>(std::stoi(value));
+                try{
+                    process_log[nproc].pid = static_cast<pid_t>(std::stoi(value));
+                }
+                catch(const std::invalid_argument e){
+                    cerr<<"Invalid integer [ "<<value<<" ]"<<endl;
+                }
+                catch(const std::out_of_range e){
+                    cerr<<"Integer Out of range [ "<<value<<" ]"<<endl;
+                }
             }
             else if(word == "PPid"){
-                process_log[nproc].ppid = static_cast<pid_t>(std::stoi(value));
+                try{
+                    process_log[nproc].ppid = static_cast<pid_t>(std::stoi(value));
+                }
+                catch(const std::invalid_argument e){
+                    cerr<<"Invalid argument [ "<<value<<" ]"<<endl;
+                }
+                catch(const std::out_of_range e){
+                    cerr<<"Integer is invalid [ "<<value<<" ]"<<endl;
+                }
+                
             }
             else if(word == "State"){
                 process_log[nproc].state = value[0];
@@ -96,9 +115,11 @@ int extract_info(){
                 process_log[nproc].Rss_Shmmem = static_cast<uint64_t>(std::stoll(value));
             }
 
-            nproc++;
+            
 
         }
+
+        nproc++;
         cout<<"PROCESS PID : "<<process_log[i].pid<<endl<<"PPID : "<<process_log[i].ppid<<endl;
 
         files.close();
