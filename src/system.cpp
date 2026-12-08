@@ -48,24 +48,30 @@ int extract_info(){
             size_t len = info_line.length();
             string word;
             size_t i = 0;
-            size_t pos = info.find(':')
+            size_t pos = info_line.find(':');
             
-            while(info_line.at(i) != ':'){
-                word.push_back(info_line.at(i));
-                i++;
+            if(pos == string::npos){
+                continue;
             }
 
+            word = info_line.substr(0 , pos);
+
+            i=pos+1;
             while(info_line.at(i) == ' '){
                 i++;
             }
 
             string value;
         
-            while(i < len && info_line.at(i) != '\n'){
-                value.push_back(info_line.at(i));
-                i++;
+            value = info_line.substr(i);
+
+            size_t start = info_line.find_first_not_of("\t");
+
+            if(start == string::npos){
+                continue;
             }
 
+            value = value.substr(start);
 
             if(word == "Name"){
                 process_log[nproc].proc_name = value;    
