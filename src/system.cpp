@@ -13,7 +13,7 @@ using namespace std;
 int extract_info(){
     //int count = 0;
 
-    system("touch new.txt && ps -eo pid=,etimes= >> new.txt");
+    system("touch new.txt && ps -eo pid=,etimes= > new.txt");
 
     std::ifstream file("new.txt");
 
@@ -65,7 +65,7 @@ int extract_info(){
         
             value = info_line.substr(i);
 
-            size_t start = info_line.find_first_not_of("\t");
+            size_t start = value.find_first_not_of("\t");
 
             if(start == string::npos){
                 continue;
@@ -126,7 +126,12 @@ int extract_info(){
         }
 
         nproc++;
+
+        cout<<"############ Process:"<<(i+1)<<"##############"<<endl;
+        cout<<'\n';
+
         cout<<"PROCESS PID : "<<process_log[i].pid<<endl<<"PPID : "<<process_log[i].ppid<<endl;
+        cout<<"VMRSS : "<<process_log[i].RSS<<endl<<"VmSIZE : "<<process_log[i].Vmsize<<endl;
 
         files.close();
 
