@@ -6,11 +6,9 @@
 #include<cstring>
 #include"../include/process_data.hpp"
 
-#define PROC_ARITY 100
-
 using namespace std;
 
-int extract_info(){
+int extract_info( size_t proc_arity , Raw_Data (&process_log)[proc_arity]){
     //int count = 0;
 
     system("touch new.txt && ps -eo pid=,etimes= > new.txt");
@@ -18,8 +16,6 @@ int extract_info(){
     std::ifstream file("new.txt");
 
     //std::vector<int> pid;
-
-    Raw_Data process_log[PROC_ARITY];
     size_t nproc = 0;
 
     Process_Identity proc_info[PROC_ARITY];
@@ -144,8 +140,3 @@ int extract_info(){
     return 0;
 }
 
-int main(){
-    extract_info();
-
-    return 0;
-}
