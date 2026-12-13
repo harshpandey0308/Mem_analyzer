@@ -36,7 +36,7 @@ typedef struct Raw_Data{
 }Raw_Data;
 
 
-int extract_info();
+int extract_info(size_t proc_arity , Raw_Data (&process_log)[proc_arity]);
        
 
 #endif
