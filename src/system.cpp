@@ -8,7 +8,7 @@
 
 using namespace std;
 
-int extract_info( size_t proc_arity , Raw_Data (&process_log)[proc_arity]){
+int extract_info( size_t proc_arity , Raw_Data (&process_log)[]){
     //int count = 0;
 
     system("touch new.txt && ps -eo pid=,etimes= > new.txt");
@@ -18,10 +18,15 @@ int extract_info( size_t proc_arity , Raw_Data (&process_log)[proc_arity]){
     //std::vector<int> pid;
     size_t nproc = 0;
 
-    Process_Identity proc_info[PROC_ARITY];
+    std::vector<Process_Identity> proc_info;
+    proc_info.reserve(proc_arity);
     size_t proc_count = 0;
 
-    while(proc_count < PROC_ARITY && file >> proc_info[proc_count].PID >> proc_info[proc_count].e_time){
+    while(proc_count < proc_arity && file >> proc_info[proc_count].PID >> proc_info[proc_count].e_time){
+        if(proc_info[proc_count].e_time == 0){
+           proc_info.erase(proc_info.begin() + proc_count);
+           continue;
+        }
         proc_count++;
     }
 
