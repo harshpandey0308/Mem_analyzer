@@ -14,7 +14,7 @@
 
 using namespace std;
 
-size_t Memory_usage(size_t proc_size , const Raw_Data (&mem_info)[proc_size]){
+size_t Memory_usage(size_t proc_size , const Raw_Data (&mem_info)[]){
   size_t total_mem = 0;
   
   for(size_t i=0 ; i<proc_size ; i++){
@@ -24,7 +24,7 @@ size_t Memory_usage(size_t proc_size , const Raw_Data (&mem_info)[proc_size]){
   return total_mem;
 }
 
-void preprocessing(size_t proc_arity , Raw_Data (&process_log)[proc_arity]){
+void preprocessing(size_t proc_arity , Raw_Data (&process_log)[]){
   
   size_t proc_size = proc_arity;
   size_t aggr_total_RSS = Memory_usage(proc_size , process_log); // this is the sum total of RSS of all the process running in the system , it does not proide actual physical memory used.
