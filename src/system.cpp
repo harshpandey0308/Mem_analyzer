@@ -19,7 +19,7 @@ int extract_info( size_t proc_arity , Raw_Data (&process_log)[]){
     size_t nproc = 0;
 
     std::vector<Process_Identity> proc_info;
-    proc_info.reserve(proc_arity);
+    proc_info.resize(proc_arity);
     size_t proc_count = 0;
 
     while(proc_count < proc_arity && file >> proc_info[proc_count].PID >> proc_info[proc_count].e_time){
