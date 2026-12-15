@@ -27,7 +27,8 @@ size_t Memory_usage(size_t proc_size , const Raw_Data (&mem_info)[]){
 void preprocessing(size_t proc_arity , Raw_Data (&process_log)[]){
   
   size_t proc_size = proc_arity;
-  size_t aggr_total_RSS = Memory_usage(proc_size , process_log); // this is the sum total of RSS of all the process running in the system , it does not proide actual physical memory used.
+  size_t aggr_total_RSS = (Memory_usage(proc_size , process_log))/1024; // this is the sum total of RSS of all the process running in the system , it does not proide actual physical memory used.
+
 
   cout<<"Total memory used in the system : "<<aggr_total_RSS<<endl;
 }
