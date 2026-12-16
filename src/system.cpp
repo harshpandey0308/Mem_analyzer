@@ -2,11 +2,14 @@
 #include<cstdlib>
 #include<fstream>
 #include<vector>
+#include<cstddef>
 #include<string>
 #include<cstring>
 #include"../include/process_data.hpp"
 
 using namespace std;
+
+size_t nproc = 0;
 
 int extract_info( size_t proc_arity , Raw_Data (&process_log)[]){
     //int count = 0;
@@ -16,7 +19,7 @@ int extract_info( size_t proc_arity , Raw_Data (&process_log)[]){
     std::ifstream file("new.txt");
 
     //std::vector<int> pid;
-    size_t nproc = 0;
+    
 
     std::vector<Process_Identity> proc_info;
     proc_info.resize(proc_arity);
@@ -139,6 +142,8 @@ int extract_info( size_t proc_arity , Raw_Data (&process_log)[]){
         system("truncate -s 0 info.txt");
 
     }
+
+    //cout<<"nproc : "<<nproc<<endl;
     
     file.close();
 
