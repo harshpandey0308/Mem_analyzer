@@ -15,10 +15,11 @@
 using namespace std;
 
 size_t Memory_usage(size_t proc_size , const Raw_Data (&mem_info)[]){
-  size_t total_mem = 0;
+  uint64_t total_mem = 0;
   
   for(size_t i=0 ; i<proc_size ; i++){
     total_mem += mem_info[i].RSS;
+    //cout<<"total_mem "<<i+1<<" = "<<total_mem<<endl;
   }
 
   return total_mem;
