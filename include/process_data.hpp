@@ -35,6 +35,7 @@ typedef struct Raw_Data{
        uint64_t Rss_Shmmem;
 }Raw_Data;
 
+extern size_t nproc;
 
 int extract_info(size_t proc_arity , Raw_Data (&process_log)[]);
        
