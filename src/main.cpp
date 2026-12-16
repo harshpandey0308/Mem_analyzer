@@ -11,7 +11,7 @@ int main(){
 
     extract_info(PROC_ARITY , process_log);
 
-    preprocessing(PROC_ARITY , process_log);
+    preprocessing(nproc , process_log);
 
     return 0;
 }
