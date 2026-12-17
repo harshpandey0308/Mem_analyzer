@@ -11,6 +11,38 @@ using namespace std;
 
 size_t nproc = 0;
 
+void extract_RAM_info(){
+    RAM_INFO RAM_table{};
+
+    std::ifstream RAM_("/proc/meminfo");
+    if(!RAM_.is_open()){
+        cerr<<"couldn't open meminfo"<<endl;
+        return;
+    }
+/*
+       total_memory;
+       unsigned long int available_memory;
+       unsigned long int total_swap;
+       unsigned long int free_swap;
+*/
+    while(RAM_ >> key >> value >> unit){
+        if(key == "MemTotal"){
+            RAM_table.total_memory = value;
+        }
+        else if(key == "MemAvailable"){
+            RAM_table.available_memory = value;
+        }
+        else if(key == "SwapTotal"){
+            RAM_table.total_swap = value;
+        }
+        else if(key == "SwapFree"){
+            RAM_table.free_swap = value;
+        }
+    }
+
+    RAM_.close();
+}
+
 int extract_info( size_t proc_arity , Raw_Data (&process_log)[]){
     //int count = 0;
 
@@ -124,9 +156,6 @@ int extract_info( size_t proc_arity , Raw_Data (&process_log)[]){
             else if(word == "RssShmem"){
                 process_log[nproc].Rss_Shmmem = static_cast<uint64_t>(std::stoll(value));
             }
-
-            
-
         }
 
         nproc++;
