@@ -25,6 +25,15 @@ size_t Memory_usage(size_t proc_size , const Raw_Data (&mem_info)[]){
   return total_mem;
 }
 
+double mem_percentage(size_t nproc , size_t agg_memory){
+  std::ifstream mem_info("/proc/meminfo");
+
+  if(!mem_info.is_open()){
+    std::cerr<<"Unable to open mem_info"<<'\n';
+    return 
+  }
+}
+
 void preprocessing(size_t proc_arity , Raw_Data (&process_log)[]){
   
   size_t proc_size = proc_arity;
