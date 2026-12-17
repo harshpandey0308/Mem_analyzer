@@ -35,6 +35,13 @@ typedef struct Raw_Data{
        uint64_t Rss_Shmmem;
 }Raw_Data;
 
+struct RAM_INFO{
+       unsigned long int total_memory;
+       unsigned long int available_memory;
+       unsigned long int total_swap;
+       unsigned long int free_swap;
+};
+
 extern size_t nproc;
 
 int extract_info(size_t proc_arity , Raw_Data (&process_log)[]);
