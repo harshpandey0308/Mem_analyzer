@@ -10,15 +10,18 @@
 using namespace std;
 
 size_t nproc = 0;
+RAM_INFO RAM_table{};
 
 void extract_RAM_info(){
-    RAM_INFO RAM_table{};
 
     std::ifstream RAM_("/proc/meminfo");
     if(!RAM_.is_open()){
         cerr<<"couldn't open meminfo"<<endl;
         return;
     }
+
+    std::string key , unit;
+    unsigned long int value;
 /*
        total_memory;
        unsigned long int available_memory;
