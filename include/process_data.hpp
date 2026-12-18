@@ -43,6 +43,7 @@ struct RAM_INFO{
 };
 
 extern size_t nproc;
+extern RAM_INFO RAM_table;
 
 int extract_info(size_t proc_arity , Raw_Data (&process_log)[]);
        
