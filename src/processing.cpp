@@ -10,6 +10,7 @@
       6. comparing processes with each other.
 */
 
+#include<fstream>
 #include"../include/processing.hpp"
 
 using namespace std;
@@ -25,13 +26,13 @@ size_t Memory_usage(size_t proc_size , const Raw_Data (&mem_info)[]){
   return total_mem;
 }
 
-double mem_percentage(size_t nproc , size_t agg_memory){
-  std::ifstream mem_info("/proc/meminfo");
+int mem_percentage(double& RAM_utilisation){
 
-  if(!mem_info.is_open()){
-    std::cerr<<"Unable to open mem_info"<<'\n';
-    return 
-  }
+  unsigned long int mem_used = RAM_table.total_memory - RAM_table.available_memory;
+
+  RAM_utilisation = (mem_used/RAM_table.total_memory)*100;
+
+  return 0;
 }
 
 void preprocessing(size_t proc_arity , Raw_Data (&process_log)[]){
@@ -39,6 +40,10 @@ void preprocessing(size_t proc_arity , Raw_Data (&process_log)[]){
   size_t proc_size = proc_arity;
   size_t aggr_total_RSS = (Memory_usage(proc_size , process_log))/1024; // this is the sum total of RSS of all the process running in the system , it does not proide actual physical memory used.
 
+  double RAM_utilisation = 0.0;
+  mem_percentage(RAM_utilisation);
+
+  cout<<"RAM UTILISATION PERCENTAGE : "<<RAM_utilisation<<"%"<<endl;
 
   cout<<"Total memory used in the system : "<<aggr_total_RSS<<endl;
 }
