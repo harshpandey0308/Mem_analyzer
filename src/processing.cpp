@@ -30,7 +30,9 @@ int mem_percentage(double& RAM_utilisation){
 
   unsigned long int mem_used = RAM_table.total_memory - RAM_table.available_memory;
 
-  RAM_utilisation = (mem_used/RAM_table.total_memory)*100;
+  cout<<"Memory used : "<<mem_used<<" / TOTAL MEMORY : "<<RAM_table.total_memory<<'\n';
+
+  RAM_utilisation = (static_cast<double>(mem_used)/static_cast<double>(RAM_table.total_memory))*100;
 
   return 0;
 }
