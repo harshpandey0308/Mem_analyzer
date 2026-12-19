@@ -9,19 +9,17 @@
 
 using namespace std;
 
-size_t nproc = 0;
-RAM_INFO RAM_table{};
+SystemMemoryInfo extract_RAM_info(){
+    SystemMemoryInfo _SMI_{};                     //Initialize the Structure for storing Memory information
 
-void extract_RAM_info(){
-
-    std::ifstream RAM_("/proc/meminfo");
-    if(!RAM_.is_open()){
+    std::ifstream MEM_INFO("/proc/meminfo");     // Reading through /proc/meminfo
+    if(!MEM_INFO.is_open()){                     // Checking whether file open or not
         cerr<<"couldn't open meminfo"<<endl;
         return;
     }
 
-    std::string key , unit;
-    unsigned long int value;
+    std::string key , unit;                     //Key resembles different memory parameter in the MEM_INFO file
+    unsigned long int value;                    // unit resembles the scale for memory , which is KiloBytes here and value is the data or amount for the different keys
 /*
        total_memory;
        unsigned long int available_memory;
@@ -30,57 +28,53 @@ void extract_RAM_info(){
 */
     while(RAM_ >> key >> value >> unit){
         if(key == "MemTotal"){
-            RAM_table.total_memory = value;
+            _SMI_.total_memory = value;
         }
         else if(key == "MemAvailable"){
-            RAM_table.available_memory = value;
+            _SMI_.available_memory = value;
         }
         else if(key == "SwapTotal"){
-            RAM_table.total_swap = value;
+            _SMI_.total_swap = value;
         }
         else if(key == "SwapFree"){
-            RAM_table.free_swap = value;
+            _SMI_.free_swap = value;
         }
     }
 
-    RAM_.close();
+    MEM_INFO.close();
+
+    return _SMI_;
 }
 
-int extract_info( size_t proc_arity , Raw_Data (&process_log)[]){
-    //int count = 0;
+ProcessLogBook collect_process_memory( size_t proc_arity , Raw_Data (&process_log)[]){
+    size_t nproc{0};
+    system("touch new.txt && ps -eo pid=,etimes= > new.txt");    // retrieving process ID and start_clock_time
 
-    system("touch new.txt && ps -eo pid=,etimes= > new.txt");
+    std::ifstream file("new.txt");                  // storing retieved values inside the new.txt file
 
-    std::ifstream file("new.txt");
+    std::vector<Process_Identity> proc_info;       // vector which stores the Process_Identity structure as an element
+    proc_info.resize(proc_arity);                  //basically it stores the PID and starting time for each process.
 
-    //std::vector<int> pid;
-    
-
-    std::vector<Process_Identity> proc_info;
-    proc_info.resize(proc_arity);
-    size_t proc_count = 0;
 
     while(proc_count < proc_arity && file >> proc_info[proc_count].PID >> proc_info[proc_count].e_time){
-        if(proc_info[proc_count].e_time == 0){
-           proc_info.erase(proc_info.begin() + proc_count);
+        if(proc_info[proc_count].e_time == 0){                         // checking whether the process has started or not
+           proc_info.erase(proc_info.begin() + proc_count);            //if not , erase the PID of that process from the vector-array
            continue;
         }
-        proc_count++;
     }
 
     cout<<"PID"<<"     "<<"ELAPSED"<<endl;
-    for(size_t i=0 ; i<proc_count ; i++){
+    for(size_t i=0 ; i<proc_info.size() ; i++){
         cout<<proc_info[i].PID<<"      "<<proc_info[i].e_time<<'\n';
     }
 
-    system("touch info.txt");
+    system("touch info.txt");                             //creating file for storing Memory details for each process.
 
-    for(size_t i=0 ; i<proc_count ; i++){
+    for(size_t i=0 ; i<proc_info.size() ; i++){
         std::string command = "grep -E '^(Name|Pid|PPid|State|VmRSS|VmSize|VmSwap|RssAnon|RssFile|RssShmem):' /proc/" + std::to_string(proc_info[i].PID) + "/status >> info.txt";
         system(command.c_str());
 
         std::ifstream files("info.txt");
-
         std::string info_line;
         
         while(std::getline(files , info_line)){
@@ -100,9 +94,7 @@ int extract_info( size_t proc_arity , Raw_Data (&process_log)[]){
                 i++;
             }
 
-            string value;
-        
-            value = info_line.substr(i);
+            string value = info_line.substr(i);
 
             size_t start = value.find_first_not_of("\t");
 
