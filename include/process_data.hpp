@@ -5,7 +5,7 @@
 #include<cstdint>
 #include<string>
 
-typedef struct Process_Identity{
+struct Process_Identity{
        pid_t PID;                  // Process ID 
        uint64_t start_time_ticks;        // Helps to know the beginning of a process and also helps recognise to different process with same pid
 }Process_Identity;
@@ -43,7 +43,13 @@ struct SystemMemoryInfo{
        unsigned long int free_swap_kb;
 };
 
-int extract_info(size_t proc_arity , Raw_Data (&process_log)[]);
+
+struct ProcessLogBook{
+       struct Process_Identity processIdentity;
+       struct ProcessData process_data;
+};
+
+ProcessLogBook collect_process_memory(size_t proc_arity , Raw_Data (&process_log)[]);
        
 
 #endif
