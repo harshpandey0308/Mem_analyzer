@@ -46,24 +46,25 @@ SystemMemoryInfo extract_RAM_info(){
     return _SMI_;
 }
 
-ProcessLogBook collect_process_memory( size_t proc_arity , Raw_Data (&process_log)[]){
+ProcessLogBook collect_process_memory( size_t proc_arity , ProcessLogBook& processLog){
     size_t nproc{0};
-    system("touch new.txt && ps -eo pid=,etimes= > new.txt");    // retrieving process ID and start_clock_time
+    system("touch new.txt && ps -eo pid=,lstart= > new.txt");    // retrieving process ID and start_clock_time
 
-    std::ifstream file("new.txt");                  // storing retieved values inside the new.txt file
+    std::ifstream file("new.txt");                               // storing retieved values inside the new.txt file
 
-    std::vector<Process_Identity> proc_info;       // vector which stores the Process_Identity structure as an element
-    proc_info.resize(proc_arity);                  //basically it stores the PID and starting time for each process.
+    // vector which stores the Process_Identity structure as an element
+    processLog.process_Identity.resize(proc_arity);                     // basically it stores the PID and starting time for each process.
 
+    size_t proc_count = 0;
+    std::string timestamp = " ";
+    while(proc_count < proc_arity && file >> processLog.process_Identity[proc_count].PID && std::getline(file >> std::ws , timestamp)){
+        std::istringstream stream(timestamp);
 
-    while(proc_count < proc_arity && file >> proc_info[proc_count].PID >> proc_info[proc_count].e_time){
-        if(proc_info[proc_count].e_time == 0){                         // checking whether the process has started or not
-           proc_info.erase(proc_info.begin() + proc_count);            //if not , erase the PID of that process from the vector-array
-           continue;
-        }
+        stream >> std::get_time(&processLog.process_Identity[proc_count].process_time , "%a %b %d %H:%M:%S %Y");
+        proc_count++;
     }
 
-    cout<<"PID"<<"     "<<"ELAPSED"<<endl;
+    cout<<"PID"<<"     "<<"DAY"<<endl;
     for(size_t i=0 ; i<proc_info.size() ; i++){
         cout<<proc_info[i].PID<<"      "<<proc_info[i].e_time<<'\n';
     }
