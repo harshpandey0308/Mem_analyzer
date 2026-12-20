@@ -11,3 +11,7 @@ add_executable(Mem_analyzer
     src/system.cpp 
     src/processing.cpp
 )
+
+target_include_directories(Mem_analyzer PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+)
