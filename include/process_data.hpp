@@ -4,10 +4,11 @@
 #include<unistd.h>
 #include<cstdint>
 #include<string>
+#include<iomanip>
 
 struct Process_Identity{
-       pid_t PID;                  // Process ID 
-       uint64_t start_time_ticks;        // Helps to know the beginning of a process and also helps recognise to different process with same pid
+       pid_t PID;        // Process ID
+       std::tm process_time;                         // Helps to know the beginning of a process and also helps recognise to different process with same pid
 }Process_Identity;
 
 enum class ProcessState : char{
@@ -45,8 +46,8 @@ struct SystemMemoryInfo{
 
 
 struct ProcessLogBook{
-       struct Process_Identity processIdentity;
-       struct ProcessData process_data;
+       std::vector<Process_Identity> process_Identity[PROC_ARITY];
+       std::vector<ProcessData> procData[PROC_ARITY];
 };
 
 ProcessLogBook collect_process_memory(size_t proc_arity , Raw_Data (&process_log)[]);
