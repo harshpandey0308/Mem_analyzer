@@ -3,8 +3,8 @@
 
 #include"process_data.hpp"
 
-size_t Memory_usage(size_t proc_size , const Raw_Data (&mem_info)[]);
+size_t Memory_usage(size_t proc_size , const Process_LogBook& _proc_data);
 
-void preprocessing(size_t proc_arity , Raw_Data (&process_log)[]);
+void preprocessing(size_t proc_arity , Process_LogBook& _proc_data , SystemMemoryInfo& _smi_);
 
 #endif

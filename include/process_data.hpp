@@ -4,7 +4,10 @@
 #include<unistd.h>
 #include<cstdint>
 #include<string>
+#include<vector>
 #include<iomanip>
+
+#define PROC_ARITY 100
 
 struct Process_Identity{
        pid_t PID;        // Process ID
@@ -19,7 +22,7 @@ enum class ProcessState : char{
        tracing_stop = 't',            // stopped by a debugger or tracing mechanism
        zombie = 'Z',            // Process has terminated but waiting for its parent process to collect its exit status
        dead = 'X',            // Process is dead , generally a transient state.
-       idle = 'I'             // Idle kernel thread
+       idle = 'I',             // Idle kernel thread
        unknown = '?'
 }ProcessState;
 
@@ -48,9 +51,13 @@ struct SystemMemoryInfo{
 struct ProcessLogBook{
        std::vector<Process_Identity> process_Identity[PROC_ARITY];
        std::vector<ProcessData> procData[PROC_ARITY];
-};
+}Process_LogBook;
 
-ProcessLogBook collect_process_memory(size_t proc_arity , Raw_Data (&process_log)[]);
+extern size_t nproc;
+
+SystemMemoryInfo _RAM_info_collection(SystemMemoryInfo& _SMI_);
+
+Process_LogBook collect_process_memory(size_t proc_arity , Process_LogBook& _proc_log);
        
 
 #endif
