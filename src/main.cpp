@@ -7,9 +7,9 @@ using namespace std;
 #define PROC_ARITY 100
 
 int main(){
-    Raw_Data process_log[PROC_ARITY];
+    
 
-    extract_info(PROC_ARITY , process_log);
+    collect_process_memory(PROC_ARITY , procData);
 
     preprocessing(nproc , process_log);
 
