@@ -9,12 +9,12 @@
 
 #define PROC_ARITY 100
 
-struct Process_Identity{
+typedef struct Process_Identity{
        pid_t PID;        // Process ID
        std::tm process_time;                         // Helps to know the beginning of a process and also helps recognise to different process with same pid
 }Process_Identity;
 
-enum class ProcessState : char{
+/*enum class ProcessState : char{
        running = 'R',            // Running/Runable - currently executing or ready to execute.
        sleeping = 'S',            // Interruptible sleep - waiting for an event;can be awakened by the signal 
        uninterruptable_sleep = 'D',            // Waiting for certain kernel operations , usually I/O
@@ -24,7 +24,7 @@ enum class ProcessState : char{
        dead = 'X',            // Process is dead , generally a transient state.
        idle = 'I',             // Idle kernel thread
        unknown = '?'
-}ProcessState;
+}ProcessState;*/
 
 typedef struct ProcessData{
        pid_t pid;                            // Process PID 
@@ -48,16 +48,18 @@ struct SystemMemoryInfo{
 };
 
 
-struct ProcessLogBook{
-       std::vector<Process_Identity> process_Identity[PROC_ARITY];
-       std::vector<ProcessData> procData[PROC_ARITY];
-}Process_LogBook;
+typedef struct ProcessLogBook{
+       std::vector<Process_Identity> process_Identity;
+       std::vector<ProcessData> procData;
+}ProcessLogBook;
 
 extern size_t nproc;
 
+void _init_process_LogBook(ProcessLogBook& proc_log);
+
 SystemMemoryInfo _RAM_info_collection(SystemMemoryInfo& _SMI_);
 
-Process_LogBook collect_process_memory(size_t proc_arity , Process_LogBook& _proc_log);
+ProcessLogBook collect_process_memory(size_t proc_arity , ProcessLogBook& _proc_log);
        
 
 #endif
