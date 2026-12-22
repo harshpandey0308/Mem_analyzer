@@ -27,16 +27,16 @@ SystemMemoryInfo _RAM_info_collection(SystemMemoryInfo& _SMI_){
        unsigned long int free_swap;
 */
     while(MEM_INFO >> key >> value >> unit){
-        if(key == "MemTotal"){
+        if(key == "MemTotal:"){
             _SMI_.total_memory_kb = value;
         }
-        else if(key == "MemAvailable"){
+        else if(key == "MemAvailable:"){
             _SMI_.available_memory_kb = value;
         }
-        else if(key == "SwapTotal"){
+        else if(key == "SwapTotal:"){
             _SMI_.total_swap_kb = value;
         }
-        else if(key == "SwapFree"){
+        else if(key == "SwapFree:"){
             _SMI_.free_swap_kb = value;
         }
     }
@@ -46,14 +46,16 @@ SystemMemoryInfo _RAM_info_collection(SystemMemoryInfo& _SMI_){
     return _SMI_;
 }
 
-Process_LogBook collect_process_memory( size_t proc_arity , Process_LogBook& processLog){
+ProcessLogBook collect_process_memory( size_t proc_arity , ProcessLogBook& processLog){
     
     system("touch new.txt && ps -eo pid=,lstart= > new.txt");    // retrieving process ID and start_clock_time
-
     std::ifstream file("new.txt");                               // storing retieved values inside the new.txt file
 
     // vector which stores the Process_Identity structure as an element
-    processLog.process_Identity.resize(proc_arity);                     // basically it stores the PID and starting time for each process.
+    // basically it stores the PID and starting time for each process.
+
+    processLog.process_Identity.resize(proc_arity);
+    processLog.procData.resize(proc_arity);
 
     size_t proc_count = 0;
     std::string timestamp = " ";
@@ -66,7 +68,7 @@ Process_LogBook collect_process_memory( size_t proc_arity , Process_LogBook& pro
 
     system("touch info.txt");                             //creating file for storing Memory details for each process.
 
-    for(size_t i=0 ; i<processLog.process_Identity.size() ; i++){
+    for(size_t i=0 ; i<proc_count ; i++){
         std::string command = "grep -E '^(Name|Pid|PPid|State|VmRSS|VmSize|VmSwap|RssAnon|RssFile|RssShmem):' /proc/" + std::to_string(processLog.process_Identity[i].PID) + "/status >> info.txt";
         system(command.c_str());
 
