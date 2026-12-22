@@ -16,7 +16,7 @@
 
 using namespace std;
 
-size_t Memory_usage(size_t proc_size , const Process_LogBook& _proc_log){
+size_t Memory_usage(size_t proc_size , const ProcessLogBook& _proc_log){
   uint64_t total_mem = 0;
   
   for(size_t i=0 ; i<proc_size ; i++){
@@ -38,7 +38,7 @@ int mem_percentage(double& RAM_utilisation , const SystemMemoryInfo& _SMI_RAM){
   return 0;
 }
 
-void preprocessing(size_t proc_arity , Process_LogBook& _proc_log , SystemMemoryInfo& _smi_){
+void preprocessing(size_t proc_arity , ProcessLogBook& _proc_log , SystemMemoryInfo& _smi_){
   size_t aggr_total_RSS = (Memory_usage(proc_arity , _proc_log))/1024; // this is the sum total of RSS of all the process running in the system , it does not proide actual physical memory used.
 
   double RAM_utilisation = 0.0;
