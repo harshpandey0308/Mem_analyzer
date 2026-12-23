@@ -1,4 +1,6 @@
 #include<iostream>
+#include<ncurses.h>
+#include"display.hpp"
 #include"process_data.hpp"
 #include"processing.hpp"
 
@@ -15,6 +17,17 @@ int main(){
     _SMI_ = _RAM_info_collection(_SMI_);
 
     preprocessing(nproc , _proc_log , _SMI_);
+
+    initialize_screen();
+
+    mvprintw(5 , 10 , "welcome to the Mem_Analyzer");
+    mvprintw(7 , 10 , "Press any key to exit the screen");
+
+    refresh();
+  
+    getch();
+
+    exit_screen();
 
     return 0;
 }
