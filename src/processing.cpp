@@ -42,16 +42,17 @@ static unsigned long int swap_mem_utilization(const SystemMemoryInfo& _SMI_RAM){
     return (_SMI_RAM.total_swap_kb - _SMI_RAM.free_swap_kb);
 }
 
-static double swap_mem_percentUtilization(SystemMemoryInfo &_SMI_RAM){
+static double _swap_mem_percentage_(SystemMemoryInfo &_SMI_RAM){
     return ((static_cast<double>(swap_mem_utilization(_SMI_RAM)) / _SMI_RAM.total_swap_kb)*100);
 }
 
 static void per_process_memory_consumption(size_t number_ofProcess, std::vector<ProcessData>& procdata , const SystemMemoryInfo& _smi_RAM){
   double per_process_memory = 0.0;
   
+  cout<<"########## PER PROCESS MEMORY CONSUMPTION ############"<<'\n';
   for(size_t i=0 ; i<number_ofProcess ; i++){
     per_process_memory = (static_cast<double>(procdata[i].RSS_kb)/_smi_RAM.total_memory_kb)*100;
-    cout<<"per process memory consumption : "<<per_process_memory<<"%"<<'\n';
+    cout<<"PID : "<<procdata[i].pid<<"              "<<per_process_memory<<"%"<<'\n';
   }
 }
 
@@ -65,7 +66,9 @@ void preprocessing(size_t proc_arity , ProcessLogBook& _proc_log , SystemMemoryI
     
     cout<<"total swapped memory used : "<<swapped_memory<<'\n';
 
-    double swap_mem_percentage = swap_mem_percentUtilization(_smi_);
+    double swap_mem_percentage = _swap_mem_percentage_(_smi_);
     cout<<"swapped memory percentage : "<<swap_mem_percentage<<"%"<<'\n';
+
+    per_process_memory_consumption(proc_arity , _proc_log.procData , _smi_);
 
 }
