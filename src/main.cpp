@@ -19,14 +19,23 @@ int main(){
     preprocessing(nproc , _proc_log , _SMI_);
 
     initialize_screen();
+ 
+    while(true){
+       render_DashBoard(_SMI_);
 
-    mvprintw(5 , 10 , "welcome to the Mem_Analyzer");
-    mvprintw(7 , 10 , "Press any key to exit the screen");
+       char input_key = read_key();
 
-    refresh();
-  
-    getch();
+       if(input_key == 'q' || input_key == 'Q'){
+        break;
+       }
 
+       if(input_key == 'r' || input_key == 'R' || input_key == KEY_RESIZE){
+        continue;
+       }
+
+
+    }
+    
     exit_screen();
 
     return 0;
