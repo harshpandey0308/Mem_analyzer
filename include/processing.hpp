@@ -5,11 +5,11 @@
 
 static size_t Memory_usage(size_t proc_size , const ProcessLogBook& _proc_data);
 
-double mem_percentage(const SystemMemoryInfo& _SMI_RAM);
+static void mem_percentage(SystemMemoryInfo& _SMI_RAM);
 
-static unsigned long int swap_mem_utilization(const SystemMemoryInfo& _SMI_RAM);
+static void swap_mem_utilization(SystemMemoryInfo& _SMI_RAM);
 
-static double _swap_mem_percentage_(SystemMemoryInfo &_SMI_RAM);
+static void _swap_mem_percentage_(SystemMemoryInfo &_SMI_RAM);
 
 static void per_process_memory_consumption(size_t number_ofProcess, std::vector<ProcessData>& procdata , const SystemMemoryInfo& _smi_RAM);
 

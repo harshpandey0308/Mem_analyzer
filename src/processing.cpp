@@ -27,22 +27,22 @@ static size_t Memory_usage(size_t proc_size , const ProcessLogBook& _proc_log){
     return total_mem;
 }
 
-static void  mem_percentage(const SystemMemoryInfo& _SMI_RAM){
+static void  mem_percentage(SystemMemoryInfo& _SMI_RAM){
 
-    unsigned long int mem_used = _SMI_RAM.total_memory_kb - _SMI_RAM.available_memory_kb;
+    _SMI_RAM.mem_used = _SMI_RAM.total_memory_kb - _SMI_RAM.available_memory_kb;
 
     //cout<<"Memory used : "<<mem_used<<" / TOTAL MEMORY : "<<_SMI_RAM.total_memory_kb<<'\n';
 
-    _SMI_RAM.mem_usage = (static_cast<double>(mem_used)/static_cast<double>(_SMI_RAM.total_memory_kb))*100;
+    _SMI_RAM.mem_usage = (static_cast<double>(_SMI_RAM.mem_used)/static_cast<double>(_SMI_RAM.total_memory_kb))*100;
 
 }
 
-static unsigned long int swap_mem_utilization(const SystemMemoryInfo& _SMI_RAM){
-    return (_SMI_RAM.total_swap_kb - _SMI_RAM.free_swap_kb);
+static void swap_mem_utilization(SystemMemoryInfo& _SMI_RAM){
+    _SMI_RAM.used_mem_kb = _SMI_RAM.total_swap_kb - _SMI_RAM.free_swap_kb;
 }
 
-static double _swap_mem_percentage_(SystemMemoryInfo &_SMI_RAM){
-    return ((static_cast<double>(swap_mem_utilization(_SMI_RAM)) / _SMI_RAM.total_swap_kb)*100);
+static void _swap_mem_percentage_(SystemMemoryInfo &_SMI_RAM){
+    _SMI_RAM.swap_usage = ((static_cast<double>(_SMI_RAM.used_mem_kb) / _SMI_RAM.total_swap_kb)*100);
 }
 
 static void per_process_memory_consumption(size_t number_ofProcess, std::vector<ProcessData>& procdata , const SystemMemoryInfo& _smi_RAM){
@@ -61,12 +61,9 @@ void preprocessing(size_t proc_arity , ProcessLogBook& _proc_log , SystemMemoryI
     double RAM_utilisation = 0.0;
     mem_percentage(_smi_);
 
-    unsigned long int swapped_memory = swap_mem_utilization(_smi_);
-    
-    cout<<"total swapped memory used : "<<swapped_memory<<'\n';
+    swap_mem_utilization(_smi_);
 
-    double swap_mem_percentage = _swap_mem_percentage_(_smi_);
-    cout<<"swapped memory percentage : "<<swap_mem_percentage<<"%"<<'\n';
+    _swap_mem_percentage_(_smi_);
 
     per_process_memory_consumption(proc_arity , _proc_log.procData , _smi_);
 
