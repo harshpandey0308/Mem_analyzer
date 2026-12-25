@@ -5,7 +5,7 @@
 
 static size_t Memory_usage(size_t proc_size , const ProcessLogBook& _proc_data);
 
-static int mem_percentage(double& RAM_utilisation , const SystemMemoryInfo& _SMI_RAM);
+double mem_percentage(const SystemMemoryInfo& _SMI_RAM);
 
 static unsigned long int swap_mem_utilization(const SystemMemoryInfo& _SMI_RAM);
 
