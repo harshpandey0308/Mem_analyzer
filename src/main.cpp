@@ -11,7 +11,7 @@ using namespace std;
 int main(){
     ProcessLogBook _proc_log{};
 
-    SystemMemoryInfo _SMI_{0 , 0 , 0 , 0};
+    SystemMemoryInfo _SMI_{0};
 
     collect_process_memory(PROC_ARITY , _proc_log);
     _SMI_ = _RAM_info_collection(_SMI_);

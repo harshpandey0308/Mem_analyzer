@@ -27,15 +27,14 @@ static size_t Memory_usage(size_t proc_size , const ProcessLogBook& _proc_log){
     return total_mem;
 }
 
-static int mem_percentage(double& RAM_utilisation , const SystemMemoryInfo& _SMI_RAM){
+static void  mem_percentage(const SystemMemoryInfo& _SMI_RAM){
 
     unsigned long int mem_used = _SMI_RAM.total_memory_kb - _SMI_RAM.available_memory_kb;
 
     //cout<<"Memory used : "<<mem_used<<" / TOTAL MEMORY : "<<_SMI_RAM.total_memory_kb<<'\n';
 
-    RAM_utilisation = (static_cast<double>(mem_used)/static_cast<double>(_SMI_RAM.total_memory_kb))*100;
+    _SMI_RAM.mem_usage = (static_cast<double>(mem_used)/static_cast<double>(_SMI_RAM.total_memory_kb))*100;
 
-    return 0;
 }
 
 static unsigned long int swap_mem_utilization(const SystemMemoryInfo& _SMI_RAM){
@@ -60,7 +59,7 @@ void preprocessing(size_t proc_arity , ProcessLogBook& _proc_log , SystemMemoryI
     size_t aggr_total_RSS = (Memory_usage(proc_arity , _proc_log))/1024; // this is the sum total of RSS of all the process running in the system , it does not proide actual physical memory used.
 
     double RAM_utilisation = 0.0;
-    mem_percentage(RAM_utilisation , _smi_);
+    mem_percentage(_smi_);
 
     unsigned long int swapped_memory = swap_mem_utilization(_smi_);
     

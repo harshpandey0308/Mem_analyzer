@@ -33,6 +33,9 @@ SystemMemoryInfo _RAM_info_collection(SystemMemoryInfo& _SMI_){
         else if(key == "MemAvailable:"){
             _SMI_.available_memory_kb = value;
         }
+        else if(key == "MemFree"){
+            _SMI_.free_memory_kb = value;
+        }
         else if(key == "SwapTotal:"){
             _SMI_.total_swap_kb = value;
         }

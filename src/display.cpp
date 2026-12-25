@@ -31,19 +31,15 @@ void render_DashBoard(const SystemMemoryInfo& _smi_){
     mvhline(3 , 1 , ACS_HLINE , cols-2);
 
     mvprintw(7, 3, "RAM");
-    mvprintw(8, 5, "Total     : %lu MiB" , _smi_.total_memory_kb);
-    mvprintw(9, 5, "Used      : -- MiB");
-    mvprintw(10, 5, "Available : -- MiB");
-    mvprintw(11, 5, "Usage     : -- %%");
+    mvprintw(8, 5, "Total     : %lu MiB" , _smi_.total_memory_kb/1024);
+    mvprintw(9, 5, "Used      : %lu MiB",(_smi_.total_memory_kb - _smi_.free_memory_kb)/1024);
+    mvprintw(10, 5, "Available : %lu MiB",_smi_.available_memory_kb/1024);
+    mvprintw(11, 5, "Usage     : %.2f %s",mem_percentage(_smi_),"%");
 
     mvprintw(7, 42, "SWAP");
-    mvprintw(8, 44, "Total     : -- MiB");
-    mvprintw(9, 44, "Used      : -- MiB");
-    mvprintw(10, 44, "Free      : -- MiB");
-    mvprintw(11, 44, "Usage     : -- %%");mvprintw(7, 42, "SWAP");
-    mvprintw(8, 44, "Total     : -- MiB");
-    mvprintw(9, 44, "Used      : -- MiB");
-    mvprintw(10, 44, "Free      : -- MiB");
+    mvprintw(8, 44, "Total     : %lu MiB",_smi_.total_swap_kb);
+    mvprintw(9, 44, "Used      : %lu MiB",(_smi_.total_swap_kb - _smi_.free_swap_kb));
+    mvprintw(10, 44, "Free      : %lu MiB",_smi_.free_swap_kb);
     mvprintw(11, 44, "Usage     : -- %%");
 
     mvhline(18 , 1 , ACS_HLINE , cols-2);
