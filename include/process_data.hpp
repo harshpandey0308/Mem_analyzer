@@ -41,10 +41,19 @@ typedef struct ProcessData{
 }ProcessData;
 
 struct SystemMemoryInfo{
+       //########### RAM #############
+
        unsigned long int total_memory_kb;
        unsigned long int available_memory_kb;
+       unsigned long int free_memory_kb;
+       double mem_usage;
+
+       //########### SWAP ##############
+
        unsigned long int total_swap_kb;
+       unsigned long int used;
        unsigned long int free_swap_kb;
+       double swap_usage;
 };
 
 
