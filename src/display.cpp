@@ -30,11 +30,20 @@ void render_DashBoard(const SystemMemoryInfo& _smi_){
 
     mvhline(3 , 1 , ACS_HLINE , cols-2);
 
-    mvprintw(7, 3, "RAM");
-    mvprintw(8, 5, "Total     : %lu MiB" , _smi_.total_memory_kb/1024);
-    mvprintw(9, 5, "Used      : %lu MiB",_smi_.mem_used/1024);
-    mvprintw(10, 5, "Available : %lu MiB",_smi_.available_memory_kb/1024);
-    mvprintw(11, 5, "Usage     : %.2f %s",_smi_.mem_usage,"%");
+    mvvline(7 , 2 , '|' , 11);
+    mvhline(6 , 3 , ACS_HLINE , 29);
+    mvprintw(7, 15, "RAM");
+    mvhline(8 , 3 , '-' , 29);
+    mvprintw(9, 5, "Total     : %lu MiB" , _smi_.total_memory_kb/1024);
+    mvhline(10 , 3 , '-' , 29);
+    mvprintw(11, 5, "Used      : %lu MiB",_smi_.mem_used/1024);
+    mvhline(12 , 3 , '-' , 29);
+    mvprintw(13, 5, "Available : %lu MiB",_smi_.available_memory_kb/1024);
+    mvhline(14 , 3 , '-' , 29);
+    mvprintw(15, 5, "Usage     : %.2f %s",_smi_.mem_usage,"%");
+    mvhline(16 , 3 , ACS_HLINE , 29);
+
+    mvvline(7 , 31 , '|' , 11);
 
     mvprintw(7, 42, "SWAP");
     mvprintw(8, 44, "Total     : %lu MiB",_smi_.total_swap_kb/1024);
@@ -46,10 +55,16 @@ void render_DashBoard(const SystemMemoryInfo& _smi_){
 
     mvprintw(20 , 1 , "################################## Process Memory Details. #####################################");
 
-    mvprintw(22 , 2 , "PID");
-    mvprintw(22 , 8 , "Process Name");
-    mvprintw(22 , 24 , "RSS");
-    mvprintw(22 , 42 , "Mem%");
+    mvvline(22 , 1 , '|' , 10);
+    mvhline(22 , 1 , '-' , 60);
+    mvprintw(23 , 2 , "PID");
+    mvhline(24 , 1 , '-' , 60);
+    mvvline(23 , 10 , '|' , 10);
+    mvprintw(23 , 14 , "Process Name");
+    mvvline(23 , 30 , '|' , 10);
+    mvprintw(23 , 31 , "RSS");
+    mvvline(23, 45 , '|' , 10);
+    mvprintw(23 , 49 , "Mem%");
 
 
 
