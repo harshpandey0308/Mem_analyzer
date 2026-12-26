@@ -21,7 +21,7 @@ int main(){
     initialize_screen();
  
     while(true){
-       render_DashBoard(_SMI_);
+       render_DashBoard(_SMI_ , _proc_log);
 
        char input_key = read_key();
 
