@@ -5,6 +5,8 @@
 void initialize_screen(){
     initscr();      //initialize the screen
 
+    start_color();   //add color functionality
+
     noecho();       // disable automatic echoing of keyboard input
 
     cbreak();       // allow immediate keyboard input without waiting for enter  
@@ -12,7 +14,7 @@ void initialize_screen(){
     curs_set(0);       // hide the cursor
 }
 
-void render_DashBoard(const SystemMemoryInfo& _smi_){
+void render_DashBoard(const SystemMemoryInfo& _smi_ , const ProcessLogBook& proc_LogBook){
     int rows , cols;
 
     getmaxyx(stdscr , rows , cols);
@@ -30,8 +32,8 @@ void render_DashBoard(const SystemMemoryInfo& _smi_){
 
     mvhline(3 , 1 , ACS_HLINE , cols-2);
 
-    mvvline(7 , 2 , '|' , 11);
-    mvhline(6 , 3 , ACS_HLINE , 29);
+    mvvline(7 , 2 , '|' , 9);
+    mvhline(6 , 3 , '_' , 29);
     mvprintw(7, 15, "RAM");
     mvhline(8 , 3 , '-' , 29);
     mvprintw(9, 5, "Total     : %lu MiB" , _smi_.total_memory_kb/1024);
@@ -43,13 +45,21 @@ void render_DashBoard(const SystemMemoryInfo& _smi_){
     mvprintw(15, 5, "Usage     : %.2f %s",_smi_.mem_usage,"%");
     mvhline(16 , 3 , ACS_HLINE , 29);
 
-    mvvline(7 , 31 , '|' , 11);
+    mvvline(7 , 31 , '|' , 9);
 
-    mvprintw(7, 42, "SWAP");
-    mvprintw(8, 44, "Total     : %lu MiB",_smi_.total_swap_kb/1024);
-    mvprintw(9, 44, "Used      : %lu MiB",_smi_.used_mem_kb/1024);
-    mvprintw(10, 44, "Free      : %lu MiB",_smi_.free_swap_kb/1024);
-    mvprintw(11, 44, "Usage     : %.2f %s",_smi_.swap_usage , "%");
+    mvvline(7 , 32 , '|' , 10);
+    mvhline(6, 33 , '_' , 30);
+    mvprintw(7, 48, "SWAP");
+    mvhline(8 , 33 , ACS_HLINE , 30);
+    mvprintw(9, 34, "Total     : %lu MiB",_smi_.total_swap_kb/1024);
+    mvhline(10 , 33 , '-' , 30);
+    mvprintw(11, 34, "Used      : %lu MiB",_smi_.used_mem_kb/1024);
+    mvhline(12 , 33 , '-' , 30);
+    mvprintw(13, 34, "Free      : %lu MiB",_smi_.free_swap_kb/1024);
+    mvhline(14 , 33 , '-' , 30);
+    mvprintw(15, 34, "Usage     : %.2f %s",_smi_.swap_usage , "%");
+    mvhline(16 , 33 , ACS_HLINE , 30);
+    mvvline(7 , 62 , '|' , 10);
 
     mvhline(18 , 1 , ACS_HLINE , cols-2);
 
@@ -59,10 +69,20 @@ void render_DashBoard(const SystemMemoryInfo& _smi_){
     mvhline(22 , 1 , '-' , 60);
     mvprintw(23 , 2 , "PID");
     mvhline(24 , 1 , '-' , 60);
+
+    int rows_num = 25;
+    for(int i=0 ; i<8 ; i++){
+        mvprintw(rows_num , 3 , "%d\n" , proc_LogBook.procData[i].pid);
+        mvprintw(rows_num , 14 , "%s\n" , proc_LogBook.procData[i].proc_name.c_str());
+        mvprintw(rows_num , 32 , "%lu\n", proc_LogBook.procData[i].RSS_kb);
+
+        rows_num++;
+    }
+
     mvvline(23 , 10 , '|' , 10);
     mvprintw(23 , 14 , "Process Name");
     mvvline(23 , 30 , '|' , 10);
-    mvprintw(23 , 31 , "RSS");
+    mvprintw(23 , 33 , "RSS");
     mvvline(23, 45 , '|' , 10);
     mvprintw(23 , 49 , "Mem%");
 
