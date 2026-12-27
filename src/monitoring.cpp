@@ -1,8 +1,18 @@
 #include"monitoring.hpp"
 #include"process_data.hpp"
+#include<vector>
 
-ProcessMonitor sample_process{};
+#define MAX_SAMPLE 5
+static int sample_size{0};
 
-int process_sample(pid_t pid){ 
-   sample_process.
+void _init_table(std::vector<ProcessMonitor>& proc_SampleTable){
+   proc_SampleTable{};
+}
+
+void insert_process(std::vector<ProcessMonitor>& proc_SampleTable , ProcessLogBook& proc_LogBook){
+   proc_SampleTable[sample_size].pid = proc_LogBook.process_Identity[sample_size].PID;
+   proc_SampleTable[sample_size].time_stamp = proc_LogBook.process_Identity[sample_size].process_time;
+   proc_SampleTable[sample_size].RSS_sample = proc_LogBook.procData[sample_size].RSS_kb;
+
+   sample_size++;
 }
