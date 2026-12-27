@@ -4,8 +4,9 @@
 #include"process_data.hpp"
 
 struct ProcessMonitor{
-    std::vector<Process_Identity> process;
-    std::vector<unsigned long int> RSS_;
+    pid_t pid;
+    std::tm time_stamp;
+    unsigned long int RSS_sample;
 };
 
 #endif
