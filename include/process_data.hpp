@@ -26,6 +26,10 @@ typedef struct Process_Identity{
        unknown = '?'
 }ProcessState;*/
 
+struct PerProcess_Usage{
+       double per_process_mem_usage;
+};
+
 typedef struct ProcessData{
        pid_t pid;                            // Process PID 
        pid_t ppid;                           // process's parent id
@@ -38,7 +42,11 @@ typedef struct ProcessData{
        uint64_t RSS_anon_kb;
        uint64_t Rss_File_kb;
        uint64_t Rss_Shmmem_kb;
+
+       PerProcess_Usage ProcessMemory_usage;
 }ProcessData;
+
+
 
 struct SystemMemoryInfo{
        //########### RAM #############
