@@ -50,8 +50,8 @@ static void per_process_memory_consumption(size_t number_ofProcess, std::vector<
   
   cout<<"########## PER PROCESS MEMORY CONSUMPTION ############"<<'\n';
   for(size_t i=0 ; i<number_ofProcess ; i++){
-    per_process_memory = (static_cast<double>(procdata[i].RSS_kb)/_smi_RAM.total_memory_kb)*100;
-    cout<<"PID : "<<procdata[i].pid<<"              "<<per_process_memory<<"%"<<'\n';
+    procdata[i].ProcessMemory_usage.per_process_mem_usage = (static_cast<double>(procdata[i].RSS_kb)/_smi_RAM.total_memory_kb)*100;
+    //cout<<"PID : "<<procdata[i].pid<<"              "<<per_process_memory<<"%"<<'\n';
   }
 }
 
