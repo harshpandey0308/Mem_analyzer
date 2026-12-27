@@ -75,6 +75,7 @@ void render_DashBoard(const SystemMemoryInfo& _smi_ , const ProcessLogBook& proc
         mvprintw(rows_num , 3 , "%d\n" , proc_LogBook.procData[i].pid);
         mvprintw(rows_num , 14 , "%s\n" , proc_LogBook.procData[i].proc_name.c_str());
         mvprintw(rows_num , 32 , "%lu\n", proc_LogBook.procData[i].RSS_kb);
+        mvprintw(rows_num , 51 , "%.2f\n",proc_LogBook.procData[i].ProcessMemory_usage.per_process_mem_usage);
 
         rows_num++;
     }
