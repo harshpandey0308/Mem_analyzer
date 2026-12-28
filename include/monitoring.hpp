@@ -9,4 +9,8 @@ struct ProcessMonitor{
     unsigned long int RSS_sample;
 };
 
+void _init_table(std::vector<ProcessMonitor>& proc_SampleTable);
+
+void insert_process(std::vector<ProcessMonitor>& proc_SampleTable , ProcessLogBook& proc_LogBook);
+
 #endif
