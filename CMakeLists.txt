@@ -13,6 +13,7 @@ add_executable(Mem_analyzer
     src/system.cpp 
     src/processing.cpp
     src/display.cpp
+    src/monitoring.cpp
 )
 
 target_include_directories(Mem_analyzer PRIVATE
