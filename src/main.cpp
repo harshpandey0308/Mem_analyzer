@@ -3,6 +3,7 @@
 #include"display.hpp"
 #include"process_data.hpp"
 #include"processing.hpp"
+#include"monitoring.hpp"
 
 using namespace std;
 
@@ -17,6 +18,19 @@ int main(){
     _SMI_ = _RAM_info_collection(_SMI_);
 
     preprocessing(nproc , _proc_log , _SMI_);
+
+    std::vector<std::vector<ProcessMonitor>> all_monitor = {};
+    all_monitor.resize(nproc);
+
+    for(int i=0 ; i<nproc ; i++){
+        std::vector<ProcessMonitor> _proc_monitor;
+
+        _init_table(_proc_monitor);
+
+        insert_process(_proc_monitor , _proc_log);
+
+        all_monitor.push_back(_proc_monitor);
+    }
 
     initialize_screen();
  
