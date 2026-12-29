@@ -1,6 +1,9 @@
 #include"monitoring.hpp"
 #include"process_data.hpp"
+#include<iostream>
 #include<vector>
+
+using namespace std;
 
 #define MAX_SAMPLE 5
 static int sample_size{0};
@@ -21,4 +24,12 @@ void insert_process(std::vector<ProcessMonitor>& proc_SampleTable , ProcessLogBo
       sample_size++;
    }
 
+}
+
+void print_sample_table(std::vector<ProcessMonitor>& proc_sampleTable){
+   for(int i=0 ; i<MAX_SAMPLE ; i++){
+      cout<<"PID : "<<proc_sampleTable[i].pid<<'\n';
+      cout<<"Time-Stamp : "<<proc_sampleTable[i].time_stamp.tm_hour<<":"<<proc_sampleTable[i].time_stamp.tm_min<<":"<<proc_sampleTable[i].time_stamp.tm_sec<<'\n';
+      cout<<"RSS : "<<proc_sampleTable[i].RSS_sample<<'\n';
+   }
 }
